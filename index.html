@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Studio | Capturing Your Moments Forever</title>
+    <meta name="description" content="Professional photography studio specializing in weddings, portraits, events, and commercial photography. Book your session today.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-gold { background-color: #c5a059; }
+        .text-gold { color: #c5a059; }
+        .border-gold { border-color: #c5a059; }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #c5a059;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+        
+        .portfolio-card img {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Lightbox Simple Styles */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Smooth Scroll Padding */
+        section { scroll-margin-top: 80px; }
+
+        .btn-animation {
+            transition: all 0.3s ease;
+        }
+        .btn-animation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(197, 160, 89, 0.5);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Top Bar -->
+    <div class="hidden lg:flex justify-between items-center px-12 py-2 bg-neutral-900 border-b border-white/10 text-xs tracking-widest uppercase text-neutral-400">
+        <div class="flex gap-6">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-phone text-gold"></i> +1 (555) 123-4567</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-envelope text-gold"></i> hello@luminastudio.com</span>
+        </div>
+        <div class="flex gap-4">
+            <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-instagram text-base"></i></a>
+            <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-facebook text-base"></i></a>
+            <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-whatsapp text-base"></i></a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-2xl font-serif font-bold tracking-tighter text-white">LUMINA</span>
+                <span class="text-[10px] tracking-[0.3em] uppercase text-gold -mt-1">Studio</span>
+            </div>
+            
+            <div class="hidden md:flex gap-8 text-sm font-medium uppercase tracking-widest">
+                <a href="#home" class="nav-link text-white">Home</a>
+                <a href="#about" class="nav-link text-neutral-400 hover:text-white">About</a>
+                <a href="#portfolio" class="nav-link text-neutral-400 hover:text-white">Portfolio</a>
+                <a href="#services" class="nav-link text-neutral-400 hover:text-white">Services</a>
+                <a href="#contact" class="nav-link text-neutral-400 hover:text-white">Contact</a>
+            </div>
+
+            <a href="#booking" class="hidden md:block px-6 py-2.5 bg-gold text-black text-xs font-bold uppercase tracking-widest rounded-sm btn-animation">
+                Book a Session
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white text-2xl" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient h-[90vh] flex items-center justify-center text-center px-6">
+        <div class="max-w-4xl space-y-6">
+            <span class="text-gold uppercase tracking-[0.5em] text-sm block mb-4 opacity-0 animate-fade-in" style="animation: fadeIn 1s forwards">Visual Storytellers</span>
+            <h1 class="text-5xl md:text-8xl font-serif leading-tight">Capturing Your Moments, <span class="italic text-gold">Forever</span></h1>
+            <p class="text-neutral-300 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
+                Premier photography for weddings, high-end portraits, and cinematic event coverage. We turn emotions into timeless visual legacies.
+            </p>
+            <div class="pt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#booking" class="px-10 py-4 bg-gold text-black font-bold uppercase tracking-widest rounded-sm btn-animation">Book Now</a>
+                <a href="#portfolio" class="px-10 py-4 border border-white/20 hover:bg-white/10 text-white font-bold uppercase tracking-widest rounded-sm transition-all">View Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="relative group">
+            <div class="absolute -inset-4 border border-gold/30 translate-x-4 translate-y-4 -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500"></div>
+            <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&q=80&w=1000" alt="Photographer in studio" class="w-full grayscale hover:grayscale-0 transition-all duration-700">
+        </div>
+        <div class="space-y-6">
+            <h2 class="text-gold text-sm uppercase tracking-widest">Our Story</h2>
+            <h3 class="text-4xl md:text-5xl font-serif">A Legacy Behind the Lens</h3>
+            <p class="text-neutral-400 leading-relaxed text-lg">
+                Founded in 2012, Lumina Studio has been at the forefront of artistic photography. We don't just take pictures; we craft visual narratives. Our approach blends contemporary lighting techniques with timeless composition.
+            </p>
+            <div class="grid grid-cols-2 gap-8 py-4">
+                <div>
+                    <span class="text-gold text-3xl font-serif block">12+</span>
+                    <span class="text-xs uppercase tracking-widest text-neutral-500">Years Experience</span>
+                </div>
+                <div>
+                    <span class="text-gold text-3xl font-serif block">450+</span>
+                    <span class="text-xs uppercase tracking-widest text-neutral-500">Weddings Filmed</span>
+                </div>
+            </div>
+            <p class="text-neutral-400 italic">"Photography is the only language that can be understood anywhere in the world."</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-neutral-900 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-gold text-sm uppercase tracking-[0.3em] mb-4">Our Expertise</h2>
+                <h3 class="text-4xl md:text-5xl font-serif">Specialized Services</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Wedding -->
+                <div class="p-8 border border-white/5 bg-[#0a0a0a] hover:border-gold/50 transition-colors group">
+                    <div class="w-12 h-12 bg-gold/10 flex items-center justify-center rounded-full mb-6 group-hover:bg-gold transition-colors">
+                        <i class="fa-solid fa-rings-wedding text-gold group-hover:text-black"></i>
+                    </div>
+                    <h4 class="text-xl font-serif mb-3">Wedding Photography</h4>
+                    <p class="text-neutral-500 text-sm mb-4">Capturing the intimate details and grand celebrations of your special day.</p>
+                    <span class="text-gold font-bold">Starts at $2,499</span>
+                </div>
+                <!-- Portrait -->
+                <div class="p-8 border border-white/5 bg-[#0a0a0a] hover:border-gold/50 transition-colors group">
+                    <div class="w-12 h-12 bg-gold/10 flex items-center justify-center rounded-full mb-6 group-hover:bg-gold transition-colors">
+                        <i class="fa-solid fa-user-tie text-gold group-hover:text-black"></i>
+                    </div>
+                    <h4 class="text-xl font-serif mb-3">Professional Portraits</h4>
+                    <p class="text-neutral-500 text-sm mb-4">High-end headshots and creative portraiture for personal and professional use.</p>
+                    <span class="text-gold font-bold">Starts at $299</span>
+                </div>
+                <!-- Commercial -->
+                <div class="p-8 border border-white/5 bg-[#0a0a0a] hover:border-gold/50 transition-colors group">
+                    <div class="w-12 h-12 bg-gold/10 flex items-center justify-center rounded-full mb-6 group-hover:bg-gold transition-colors">
+                        <i class="fa-solid fa-camera-retro text-gold group-hover:text-black"></i>
+                    </div>
+                    <h4 class="text-xl font-serif mb-3">Commercial & Product</h4>
+                    <p class="text-neutral-500 text-sm mb-4">Premium visuals to elevate your brand identity and product presentation.</p>
+                    <span class="text-gold font-bold">Contact for Quote</span>
+                </div>
+                <!-- Events -->
+                <div class="p-8 border border-white/5 bg-[#0a0a0a] hover:border-gold/50 transition-colors group">
+                    <div class="w-12 h-12 bg-gold/10 flex items-center justify-center rounded-full mb-6 group-hover:bg-gold transition-colors">
+                        <i class="fa-solid fa-calendar-star text-gold group-hover:text-black"></i>
+                    </div>
+                    <h4 class="text-xl font-serif mb-3">Event Coverage</h4>
+                    <p class="text-neutral-500 text-sm mb-4">Comprehensive documentation of corporate events, galas, and private parties.</p>
+                    <span class="text-gold font-bold">Starts at $150/hr</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-gold text-sm uppercase tracking-[0.3em] mb-4">Gallery</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif">Selected Works</h3>
+                </div>
+                <div class="flex flex-wrap gap-4 text-xs uppercase tracking-widest font-bold">
+                    <button class="filter-btn text-gold border-b border-gold pb-1" data-filter="all">All</button>
+                    <button class="filter-btn text-neutral-500 hover:text-white transition-colors" data-filter="wedding">Wedding</button>
+                    <button class="filter-btn text-neutral-500 hover:text-white transition-colors" data-filter="portrait">Portrait</button>
+                    <button class="filter-btn text-neutral-500 hover:text-white transition-colors" data-filter="commercial">Commercial</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="galleryGrid">
+                <!-- Gallery Item 1 -->
+                <div class="portfolio-card relative overflow-hidden group cursor-pointer aspect-[4/5]" data-category="wedding">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800" alt="Wedding" class="w-full h-full object-cover grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Wedding</span>
+                        <h5 class="text-2xl font-serif">The Classic Vow</h5>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="portfolio-card relative overflow-hidden group cursor-pointer aspect-[4/5]" data-category="portrait">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=800" alt="Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Portrait</span>
+                        <h5 class="text-2xl font-serif">Noir Expression</h5>
+                    </div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="portfolio-card relative overflow-hidden group cursor-pointer aspect-[4/5]" data-category="commercial">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800" alt="Commercial" class="w-full h-full object-cover grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Commercial</span>
+                        <h5 class="text-2xl font-serif">Product Essence</h5>
+                    </div>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="portfolio-card relative overflow-hidden group cursor-pointer aspect-[4/5]" data-category="wedding">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" alt="Wedding" class="w-full h-full object-cover grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Wedding</span>
+                        <h5 class="text-2xl font-serif">Golden Hour Love</h5>
+                    </div>
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="portfolio-card relative overflow-hidden group cursor-pointer aspect-[4/5]" data-category="portrait">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=800" alt="Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Portrait</span>
+                        <h5 class="text-2xl font-serif">Stellar Look</h5>
+                    </div>
+                </div>
+                <!-- Gallery Item 6 -->
+                <div class="portfolio-card relative overflow-hidden group cursor-pointer aspect-[4/5]" data-category="commercial">
+                    <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&q=80&w=800" alt="Commercial" class="w-full h-full object-cover grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Commercial</span>
+                        <h5 class="text-2xl font-serif">Street Style</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-neutral-900 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-gold text-sm uppercase tracking-widest mb-4">Client Love</h2>
+                <h3 class="text-4xl md:text-5xl font-serif">Testimonials</h3>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="flex-1 bg-[#0a0a0a] p-10 border-l-2 border-gold relative">
+                    <i class="fa-solid fa-quote-left text-gold/20 text-6xl absolute top-4 right-4"></i>
+                    <p class="text-neutral-400 italic mb-8 relative z-10">"The team at Lumina captured our wedding in a way we never thought possible. Every photo feels like a work of art. They were professional yet felt like family."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-neutral-800"></div>
+                        <div>
+                            <p class="font-bold">Sarah & James</p>
+                            <p class="text-xs text-neutral-500 uppercase tracking-widest">Wedding Clients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 bg-[#0a0a0a] p-10 border-l-2 border-gold relative">
+                    <i class="fa-solid fa-quote-left text-gold/20 text-6xl absolute top-4 right-4"></i>
+                    <p class="text-neutral-400 italic mb-8 relative z-10">"Incredible attention to detail for our commercial product shoot. They understood our brand vision perfectly and delivered beyond expectations."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-neutral-800"></div>
+                        <div>
+                            <p class="font-bold">Marcus Chen</p>
+                            <p class="text-xs text-neutral-500 uppercase tracking-widest">TechCorp Marketing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking / Contact Form -->
+    <section id="booking" class="py-24 px-6 lg:px-12 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-gold text-sm uppercase tracking-[0.3em] mb-4">Inquiry</h2>
+                <h3 class="text-4xl md:text-6xl font-serif mb-8 leading-tight">Ready to Tell Your Story?</h3>
+                <p class="text-neutral-400 text-lg mb-10">Complete the form below and we'll get back to you within 24 hours to discuss your vision and availability.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-center gap-6">
+                        <div class="w-12 h-12 border border-gold/30 flex items-center justify-center text-gold">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold uppercase tracking-widest text-xs">Studio Location</h5>
+                            <p class="text-neutral-400">123 Artistic Lane, Suite 400, New York, NY</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="w-12 h-12 border border-gold/30 flex items-center justify-center text-gold">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold uppercase tracking-widest text-xs">Call Us</h5>
+                            <p class="text-neutral-400">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="bookingForm" class="space-y-6 bg-neutral-900/50 p-10 rounded-sm border border-white/5">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Full Name</label>
+                        <input type="text" required class="w-full bg-transparent border-b border-white/20 py-3 focus:outline-none focus:border-gold transition-colors text-sm" placeholder="John Doe">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Email Address</label>
+                        <input type="email" required class="w-full bg-transparent border-b border-white/20 py-3 focus:outline-none focus:border-gold transition-colors text-sm" placeholder="john@example.com">
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Service Type</label>
+                        <select class="w-full bg-transparent border-b border-white/20 py-3 focus:outline-none focus:border-gold transition-colors text-sm text-neutral-400">
+                            <option value="wedding">Wedding Photography</option>
+                            <option value="portrait">Professional Portrait</option>
+                            <option value="commercial">Commercial/Product</option>
+                            <option value="event">Event Coverage</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Preferred Date</label>
+                        <input type="date" class="w-full bg-transparent border-b border-white/20 py-3 focus:outline-none focus:border-gold transition-colors text-sm text-neutral-400">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Your Message</label>
+                    <textarea rows="4" class="w-full bg-transparent border-b border-white/20 py-3 focus:outline-none focus:border-gold transition-colors text-sm" placeholder="Tell us about your project or event..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-5 bg-gold text-black font-bold uppercase tracking-[0.2em] text-xs btn-animation mt-4">
+                    Send Inquiry
+                </button>
+                <div id="formStatus" class="hidden text-center text-xs text-gold uppercase tracking-widest mt-4">Message sent successfully! We'll be in touch.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="contact" class="h-[400px] w-full bg-neutral-800 relative grayscale hover:grayscale-0 transition-all duration-700">
+        <!-- Using a placeholder iframe to simulate Google Maps -->
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.6175438014534!2d-73.98566442402517!3d40.7484405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-20 pb-10 px-6 lg:px-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-20">
+            <div class="col-span-1 md:col-span-2 space-y-8">
+                <div class="flex flex-col">
+                    <span class="text-3xl font-serif font-bold tracking-tighter text-white">LUMINA</span>
+                    <span class="text-xs tracking-[0.3em] uppercase text-gold -mt-1">Studio</span>
+                </div>
+                <p class="text-neutral-500 max-w-sm">Crafting cinematic visuals and timeless memories for over a decade. Follow our journey on social media for daily inspiration.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:border-gold hover:text-gold transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:border-gold hover:text-gold transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:border-gold hover:text-gold transition-all"><i class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <h6 class="text-xs font-bold uppercase tracking-widest text-white">Quick Links</h6>
+                <ul class="space-y-4 text-sm text-neutral-500 uppercase tracking-widest">
+                    <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                    <li><a href="#about" class="hover:text-gold transition-colors">About Us</a></li>
+                    <li><a href="#portfolio" class="hover:text-gold transition-colors">Portfolio</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-6">
+                <h6 class="text-xs font-bold uppercase tracking-widest text-white">Newsletter</h6>
+                <p class="text-xs text-neutral-500">Sign up for photography tips and exclusive seasonal offers.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Email Address" class="bg-neutral-900 border-none px-4 py-3 text-sm focus:outline-none w-full">
+                    <button class="bg-gold text-black px-4 py-3"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.3em] text-neutral-600">
+            <span>&copy; 2024 Lumina Photo Studio. All rights reserved.</span>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Element -->
+    <div id="lightbox">
+        <button id="closeLightbox" class="absolute top-10 right-10 text-white text-4xl hover:text-gold">&times;</button>
+        <img id="lightboxImg" src="" alt="Full size view" class="max-w-[90%] max-h-[90vh] object-contain">
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileOverlay" class="fixed inset-0 bg-black z-[100] hidden flex flex-col items-center justify-center gap-8 text-2xl font-serif">
+        <button id="closeMobileMenu" class="absolute top-10 right-10 text-3xl">&times;</button>
+        <a href="#home" class="mobile-nav-link text-white">Home</a>
+        <a href="#about" class="mobile-nav-link text-white">About</a>
+        <a href="#portfolio" class="mobile-nav-link text-white">Portfolio</a>
+        <a href="#services" class="mobile-nav-link text-white">Services</a>
+        <a href="#contact" class="mobile-nav-link text-white">Contact</a>
+        <a href="#booking" class="px-8 py-3 bg-gold text-black text-sm font-bold uppercase tracking-widest rounded-sm">Book Session</a>
+    </div>
+
+    <script>
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.portfolio-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button state
+                filterBtns.forEach(b => b.classList.remove('text-gold', 'border-b', 'border-gold'));
+                filterBtns.forEach(b => b.classList.add('text-neutral-500'));
+                btn.classList.add('text-gold', 'border-b', 'border-gold');
+                btn.classList.remove('text-neutral-500');
+
+                const filter = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 10);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeLightbox = document.getElementById('closeLightbox');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.querySelector('img').src;
+                lightboxImg.src = imgSrc;
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeLightbox.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Form Submission Mock
+        const bookingForm = document.getElementById('bookingForm');
+        const formStatus = document.getElementById('formStatus');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = bookingForm.querySelector('button');
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                bookingForm.reset();
+                btn.textContent = 'Send Inquiry';
+                btn.disabled = false;
+                formStatus.classList.remove('hidden');
+                setTimeout(() => formStatus.classList.add('hidden'), 5000);
+            }, 1500);
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileOverlay.classList.remove('hidden');
+        });
+
+        const closeMobile = () => mobileOverlay.classList.add('hidden');
+        closeMobileMenu.addEventListener('click', closeMobile);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMobile));
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+
+        // Simple scroll spy for nav
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-white');
+                link.classList.add('text-neutral-400');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-white');
+                }
+            });
+        });
+
+        // Manual scroll logic for dynamic opacity injected by observer
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('section > div').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 1s forwards; }
+    </style>
+</body>
+</html>
